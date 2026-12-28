@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZariWeave — Handwoven Sarees, Made to Be Remembered</title>
+<meta name="description" content="ZariWeave premium saree boutique: wedding, festive and everyday drapes, a live border-and-silk customizer, and a working cart. Demo storefront with sample catalogue.">
+<meta property="og:title" content="ZariWeave — Handwoven Sarees">
+<meta property="og:description" content="Six moods, one drape. Design your border, silk and blouse piece live.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 56V28a24 24 0 0 1 48 0v28z' fill='%235c1220'/%3E%3Cpath d='M16 56V30a16 16 0 0 1 32 0v26z' fill='none' stroke='%23c49a3c' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announce">Festive edit is live · Free shipping over ₹4,999 · <span>Demo storefront — sample catalogue, no real orders</span></div>
+<header class="top">
+  <a class="brand" href="#top" aria-label="ZariWeave home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V28a24 24 0 0 1 48 0v28z" fill="#5c1220"/><path d="M16 56V30a16 16 0 0 1 32 0v26z" fill="none" stroke="#c49a3c" stroke-width="4"/></svg>
+    <span>Zari<em>Weave</em></span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#shop">Shop</a><a href="#customizer">Customizer</a><a href="#craft">Craft</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="adminToggle" aria-expanded="false">Admin demo</button>
+    <button class="cart-btn" id="cartOpen" aria-haspopup="dialog">Bag <b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Handloom · Zari · Six yards of ceremony</p>
+      <h1>A saree for<br>every <i>mood</i><br>you walk in with.</h1>
+      <p class="lede">Wedding reds, festive marigolds, everyday cottons that still turn heads at the market. Pick a mood, or design your own border and silk below — the price updates as you weave.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#shop">Shop the edit</a>
+        <a class="btn ghost" href="#customizer">Design yours →</a>
+      </div>
+      <dl class="stats">
+        <div><dt><span data-count="48">0</span>+</dt><dd>weaver families</dd></div>
+        <div><dt><span data-count="9">0</span></dt><dd>sample drapes</dd></div>
+        <div><dt><span data-count="6">0</span></dt><dd>moods, one loom</dd></div>
+      </dl>
+    </div>
+    <div class="arches" id="arches" aria-label="Six moods — tap one to filter the shop"></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- SHOP -->
+  <section class="section" id="shop">
+    <div class="section-head reveal">
+      <p class="eyebrow">The collection</p>
+      <h2>Shop by occasion</h2>
+      <p class="muted">Sample catalogue for demonstration — prices in ₹, every drape labelled honestly.</p>
+    </div>
+    <div class="toolbar reveal">
+      <div class="filters" role="tablist" aria-label="Collection filter">
+        <button class="chip active" data-filter="All" role="tab" aria-selected="true">All</button>
+        <button class="chip" data-filter="Wedding" role="tab" aria-selected="false">Wedding</button>
+        <button class="chip" data-filter="Festive" role="tab" aria-selected="false">Festive</button>
+        <button class="chip" data-filter="Everyday" role="tab" aria-selected="false">Everyday</button>
+      </div>
+      <label class="search"><span class="sr">Search sarees</span><input id="search" type="search" placeholder="Search silk, cotton, maroon…"></label>
+      <label class="sort"><span class="sr">Sort</span>
+        <select id="sort">
+          <option value="featured">Featured</option>
+          <option value="low">Price: low → high</option>
+          <option value="high">Price: high → low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+    </div>
+    <p class="result-line" id="resultLine" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <div class="empty-arch"></div>
+      <h3>No drape matches that yet</h3>
+      <p>Try another mood, or clear the search — the loom is patient.</p>
+      <button class="btn ghost" id="clearFilters">Clear filters</button>
+    </div>
+  </section>
+
+  <!-- CUSTOMIZER -->
+  <section class="section customizer" id="customizer">
+    <div class="section-head reveal">
+      <p class="eyebrow">The atelier</p>
+      <h2>Weave your own</h2>
+      <p class="muted">Choose a silk, a border and the finishing touches. The drape and the price change live — no surprises at checkout.</p>
+    </div>
+    <div class="atelier">
+      <div class="preview reveal">
+        <div class="preview-arch">
+          <svg id="drapeSvg" viewBox="0 0 320 420" role="img" aria-label="Live preview of your custom saree">
+            <defs>
+              <pattern id="motif" width="26" height="26" patternUnits="userSpaceOnUse">
+                <path d="M13 3 L17 13 L13 23 L9 13 Z" fill="none" stroke="#c49a3c" stroke-width="1.4" opacity=".65"/>
+                <circle cx="13" cy="13" r="1.8" fill="#c49a3c" opacity=".8"/>
+              </pattern>
+              <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+                <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".18"/>
+              </linearGradient>
+            </defs>
+            <path id="drapeBody" d="M70 30 C120 10 205 12 252 34 C238 120 246 250 262 392 L58 392 C74 252 82 122 70 30 Z" fill="#7a1e2b"/>
+            <path d="M70 30 C120 10 205 12 252 34 C238 120 246 250 262 392 L58 392 C74 252 82 122 70 30 Z" fill="url(#motif)"/>
+            <path d="M70 30 C120 10 205 12 252 34 C238 120 246 250 262 392 L58 392 C74 252 82 122 70 30 Z" fill="url(#sheen)"/>
+            <path id="drapePallu" d="M96 34 C140 70 196 74 238 40 C232 110 236 190 244 268 C196 236 128 234 82 264 C88 186 90 108 96 34 Z" fill="#5c1220" opacity=".55"/>
+            <g id="borderGroup"></g>
+            <path d="M118 392 C126 280 124 160 112 52" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="10" stroke-linecap="round"/>
+            <path d="M206 392 C200 286 204 168 216 58" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="9" stroke-linecap="round"/>
+          </svg>
+          <p class="preview-tag" id="previewTag">Maroon silk · Gold zari border</p>
+        </div>
+      </div>
+      <div class="controls reveal">
+        <fieldset>
+          <legend>1 · Silk colour</legend>
+          <div class="swatches" id="silkSwatches"></div>
+        </fieldset>
+        <fieldset>
+          <legend>2 · Border</legend>
+          <div class="option-row" id="borderOptions"></div>
+        </fieldset>
+        <fieldset>
+          <legend>3 · Finishing</legend>
+          <label class="toggle"><input type="checkbox" id="optBlouse" checked><span>Blouse piece <b>+₹899</b></span></label>
+          <label class="toggle"><input type="checkbox" id="optFall"><span>Fall &amp; pico stitching <b>+₹349</b></span></label>
+          <label class="toggle"><input type="checkbox" id="optGift"><span>Gift box &amp; hand-written note <b>+₹249</b></span></label>
+        </fieldset>
+        <div class="price-box" aria-live="polite">
+          <ul id="priceLines"></ul>
+          <p class="price-total">Total <strong id="customPrice">₹0</strong></p>
+          <p class="muted small">Made to order in the demo atelier · ships in 7–10 days (illustrative)</p>
+        </div>
+        <button class="btn primary big" id="addCustom">Add my drape to bag</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRAFT -->
+  <section class="section craft" id="craft">
+    <div class="craft-copy reveal">
+      <p class="eyebrow">From the loom</p>
+      <h2>Three hands touch every drape before yours do.</h2>
+      <ol class="steps">
+        <li><b>01 · Dye</b><span>Yarn is dyed in small vats, so no two lots are perfectly alike — that is the point.</span></li>
+        <li><b>02 · Weave</b><span>The border is woven in, never printed on. Run a thumb across it; you can feel the zari sit proud.</span></li>
+        <li><b>03 · Finish</b><span>Washed, sun-dried and folded by hand, with the weaver's name on the tag.</span></li>
+      </ol>
+    </div>
+    <div class="craft-cards reveal">
+      <article><h3>“The border caught the light before I did.”</h3><p>— Sample review, wedding drape</p></article>
+      <article><h3>“Wore the everyday cotton to work. Three compliments before lunch.”</h3><p>— Sample review, everyday drape</p></article>
+      <article class="care"><h3>Care, simply</h3><p>Dry-clean silk, gentle hand-wash cotton, store folded in muslin — never on a hanger for months.</p></article>
+    </div>
+  </section>
+
+  <!-- ADMIN DEMO -->
+  <section class="section admin" id="adminPanel" hidden>
+    <div class="section-head">
+      <p class="eyebrow">Admin · demo panel</p>
+      <h2>Boutique back room <span class="demo-badge">DEMO — local only</span></h2>
+      <p class="muted">Nothing here leaves your browser. Add a drape and it appears in the shop above; demo orders from checkout land here.</p>
+    </div>
+    <div class="admin-stats" id="adminStats"></div>
+    <form class="admin-form" id="adminForm">
+      <label>Name<input required name="name" placeholder="e.g. Indigo Temple Cotton"></label>
+      <label>Collection
+        <select name="collection"><option>Wedding</option><option>Festive</option><option selected>Everyday</option></select>
+      </label>
+      <label>Price ₹<input required name="price" type="number" min="499" step="1" placeholder="2999"></label>
+      <label>Fabric<input name="fabric" placeholder="Cotton-silk"></label>
+      <label>Colour<input name="color" type="color" value="#31556e"></label>
+      <button class="btn primary" type="submit">Add to shop</button>
+    </form>
+    <h3 class="admin-sub">Demo orders</h3>
+    <ul class="orders" id="ordersList"></ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="section-head reveal"><p class="eyebrow">Questions</p><h2>Before you drape</h2></div>
+    <div class="faq reveal">
+      <details><summary>Is this a real store?</summary><p>No — ZariWeave here is a demo storefront. The catalogue is sample data, the bag lives in your browser, and checkout places a demo order only. No payment is taken.</p></details>
+      <details><summary>How does the customizer price work?</summary><p>Base silk price + border premium + any finishing you switch on. Every line is shown before you add the drape to your bag.</p></details>
+      <details><summary>What if my size or blouse stitching is needed?</summary><p>The blouse piece is unstitched fabric. In a live store you would add measurements at checkout; here, note it as a demo limitation.</p></details>
+      <details><summary>Returns?</summary><p>Illustrative policy: unworn drapes return within 14 days. Custom weaves are final sale — which is why the preview matters.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="foot-brand">Zari<em>Weave</em></p>
+  <p>Handwoven in spirit · Demo storefront with sample catalogue · Bag &amp; wishlist stored locally in your browser.</p>
+  <p class="muted small">Built as a portfolio piece. No real orders, payments or shipping.</p>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Your bag</h2>
+    <button class="icon-btn" id="cartClose" aria-label="Close bag">✕</button>
+  </div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <p class="ship-note" id="shipNote"></p>
+    <ul class="totals">
+      <li>Subtotal <b id="subTotal">₹0</b></li>
+      <li>Shipping <b id="shipTotal">₹0</b></li>
+      <li class="grand">Total <b id="grandTotal">₹0</b></li>
+    </ul>
+    <button class="btn primary big" id="checkout">Place demo order</button>
+    <p class="muted small">Demo checkout — no payment, order appears in the Admin demo panel.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="app.js" defer></script>
+<script src="gsap-enhance.js" defer></script>
+</body>
+</html>
