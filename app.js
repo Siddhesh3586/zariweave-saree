@@ -255,11 +255,30 @@ function renderCart() {
   $$("[data-dec]").forEach(b => b.onclick = () => { const i = +b.dataset.dec; cart[i].qty--; if (cart[i].qty < 1) cart.splice(i,1); saveCart(); renderCart(); });
   $$("[data-remove]").forEach(b => b.onclick = () => { cart.splice(+b.dataset.remove,1); saveCart(); renderCart(); });
 }
-function openDrawer() { $("#drawer").hidden = false; $("#scrim").hidden = false; $("#cartClose").focus(); }
-function closeDrawer() { $("#drawer").hidden = true; $("#scrim").hidden = true; }
+let drawerTimer;
+function openDrawer() {
+  const drawer = $("#drawer"), scrim = $("#scrim");
+  clearTimeout(drawerTimer);
+  drawer.hidden = false; scrim.hidden = false;
+  drawer.setAttribute("aria-hidden", "false");
+  $("#cartOpen").setAttribute("aria-expanded", "true");
+  void drawer.offsetWidth; /* reflow so the slide-in transition runs */
+  drawer.classList.add("open"); scrim.classList.add("open");
+  $("#cartClose").focus();
+}
+function closeDrawer(immediate) {
+  const drawer = $("#drawer"), scrim = $("#scrim");
+  drawer.classList.remove("open"); scrim.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
+  $("#cartOpen").setAttribute("aria-expanded", "false");
+  clearTimeout(drawerTimer);
+  if (immediate) { drawer.hidden = true; scrim.hidden = true; }
+  else drawerTimer = setTimeout(() => { drawer.hidden = true; scrim.hidden = true; }, 380);
+}
+closeDrawer(true); /* guarantee closed on page load */
 $("#cartOpen").addEventListener("click", openDrawer);
-$("#cartClose").addEventListener("click", closeDrawer);
-$("#scrim").addEventListener("click", closeDrawer);
+$("#cartClose").addEventListener("click", () => closeDrawer());
+$("#scrim").addEventListener("click", () => closeDrawer());
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 
 $("#checkout").addEventListener("click", () => {
