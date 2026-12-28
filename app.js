@@ -223,8 +223,9 @@ function addToCart(item) {
   const found = cart.find(c => c.key === item.key);
   found ? found.qty++ : cart.push({ ...item, qty:1 });
   saveCart(); renderCart(); renderAdmin();
-  toast(`${item.name} added to your bag`);
-  openDrawer();
+  toast(`${item.name} added to your bag — tap Bag to view`);
+  /* Drawer intentionally NOT auto-opened: it blocked the whole site on
+     mobile. It opens only via the Bag button (#cartOpen). */
 }
 function cartTotals() {
   const sub = cart.reduce((s,c) => s + c.price * c.qty, 0);
