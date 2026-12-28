@@ -21,6 +21,8 @@ const BASE_PRODUCTS = [
 ];
 let products = [...BASE_PRODUCTS, ...store.get("customProducts", [])];
 let cart = store.get("cart", []);           // {key,name,meta,price,color,qty}
+if (!Array.isArray(cart)) cart = [];
+cart = cart.filter(c => c && c.name && isFinite(+c.price)).map(c => ({ ...c, price:+c.price, qty:Math.max(1, parseInt(c.qty,10)||1), color:c.color||"#7a1e2b", meta:c.meta||"", key:c.key||c.name }));
 let wishlist = new Set(store.get("wishlist", []));
 let orders = store.get("orders", []);
 let activeFilter = "All";
@@ -100,24 +102,33 @@ function renderGrid() {
         </div>
       </div></article>`;
   }).join("");
-  $$("[data-add]").forEach(b => b.addEventListener("click", () => {
-    const p = products.find(x => x.id === b.dataset.add);
-    addToCart({ key:p.id, name:p.name, meta:`${p.collection} · ${p.fabric}`, price:p.price, color:p.color });
-  }));
-  $$("[data-customise]").forEach(b => b.addEventListener("click", () => {
-    const p = products.find(x => x.id === b.dataset.customise);
+}
+/* Delegated handlers: survive every grid re-render (filter/search/wishlist) */
+$("#grid").addEventListener("click", e => {
+  const addBtn = e.target.closest("[data-add]");
+  if (addBtn) {
+    const p = products.find(x => x.id === addBtn.dataset.add);
+    if (p) addToCart({ key:p.id, name:p.name, meta:`${p.collection} · ${p.fabric}`, price:+p.price, color:p.color });
+    return;
+  }
+  const custBtn = e.target.closest("[data-customise]");
+  if (custBtn) {
+    const p = products.find(x => x.id === custBtn.dataset.customise);
+    if (!p) return;
     const silk = SILKS.reduce((best, s) => dist(s.color, p.color) < dist(best.color, p.color) ? s : best, SILKS[0]);
     selectSilk(silk.id);
     $("#customizer").scrollIntoView({ behavior:"smooth" });
     toast(`Atelier set to ${silk.name} silk — now pick your border`);
-  }));
-  $$("[data-wish]").forEach(b => b.addEventListener("click", () => {
-    const id = b.dataset.wish;
+    return;
+  }
+  const wishBtn = e.target.closest("[data-wish]");
+  if (wishBtn) {
+    const id = wishBtn.dataset.wish;
     wishlist.has(id) ? wishlist.delete(id) : wishlist.add(id);
     store.set("wishlist", [...wishlist]);
     renderGrid(); renderAdmin();
-  }));
-}
+  }
+});
 function dist(a, b) {
   const pa = parseInt(a.slice(1),16), pb = parseInt(b.slice(1),16);
   return Math.abs((pa>>16)-(pb>>16)) + Math.abs((pa>>8&255)-(pb>>8&255)) + Math.abs((pa&255)-(pb&255));
@@ -207,9 +218,11 @@ $("#addCustom").addEventListener("click", () => {
 /* ---------- cart ---------- */
 function saveCart() { store.set("cart", cart); }
 function addToCart(item) {
+  if (!item || !item.name || !isFinite(+item.price)) return;
+  item = { ...item, price:+item.price, key:item.key||item.name, color:item.color||"#7a1e2b", meta:item.meta||"" };
   const found = cart.find(c => c.key === item.key);
   found ? found.qty++ : cart.push({ ...item, qty:1 });
-  saveCart(); renderCart();
+  saveCart(); renderCart(); renderAdmin();
   toast(`${item.name} added to your bag`);
   openDrawer();
 }
